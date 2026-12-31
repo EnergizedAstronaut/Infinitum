@@ -50,8 +50,9 @@ app.post('/api/chat', async (req, res) => {
 
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.0-flash',
+      model: 'gemini-3.6-flash',
       systemInstruction: systemPrompt,
+      generationConfig: { thinkingConfig: { thinkingLevel: 'minimal' } }, // quick chat replies
     });
 
     // messages[0] is always the synthetic UI greeting (role: 'assistant').
